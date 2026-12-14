@@ -1,0 +1,14 @@
+Column,Type,What it means
+listing_id,text,Listing number
+make,category,Car maker
+body_type,category,"Hatchback, Sedan, SUV or MUV"
+fuel,category,"Petrol, Diesel, CNG or Electric (case varies)"
+transmission,category,Manual or Automatic (sometimes M / A)
+year,integer,Model year
+km_driven,integer,Kilometres driven; some values are impossible
+owners,category,"1st, 2nd or 3rd or more owner; some blanks"
+city,category,Listing city (spellings vary)
+seller_type,category,Dealer or Individual
+engine_cc,integer,Engine size; blank for electric cars
+mileage_kmpl,number,Fuel efficiency in km per litre (km per kg for CNG); blank for electric cars and some others
+price_lakh,number,"Asking price in lakh rupees (1 lakh = 100,000); a few typos"

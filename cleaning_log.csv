@@ -1,0 +1,12 @@
+Step,What you did,Rows before,Rows after,Why
+1,Drop exact duplicate rows,4269,4244,Same row twice adds no information and over-weights it
+2,"Drop re-posted listings (same car, new id)",4244,4180,"Every column except listing_id is equal, so it is the same car"
+3,Drop repeated listing_id,4180,4180,listing_id must be unique; kept the first
+4,"Fix labels: spaces, case, M/A, city names",4180,4180,"'delhi', 'Delhi ' and 'New Delhi' are one city; no rows removed"
+5,"Fix types: numbers to numeric, labels to category",4180,4180,Correct types for maths and encoding; no rows removed
+6,"Drop impossible km_driven (<100 or >500,000)",4180,4171,"Used cars with ~0 km, or 777777/999999/1.5M km, are entry errors; too few to guess"
+7,"Fix price typos (>100 /100), drop price <0.2 lakh",4171,4168,980 lakh for a small car is a missing decimal point (9.80); 0 or 0.01 lakh is not a real price
+8,"Missing: EV engine/mileage = 0, owners = 'Unknown'",4168,4168,"EVs have no engine or km/l (0 + is_electric flag); a blank owner may itself be a signal, so keep it as its own group"
+9,"Add 6 features (age, km/year, age group, EV, metro, owner rank)",4168,4168,Feature creation; no rows removed
+10,Train/test split 80/20 (seed 42),4168,4168,"train=3334, test=834; fill values and scaler fitted on train only"
+11,"Fill mileage (train median by fuel+body), encode, scale",4168,4168,"Median is robust to outliers; one-hot for nominal labels, ordinal for ordered ones"
